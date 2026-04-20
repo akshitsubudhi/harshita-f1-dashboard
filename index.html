@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Namita's F1 Dashboard</title>
+<title>Harshita's F1 Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --f1-red: #e10600;
-    --f1-dark: #ffffff;
-    --f1-black: #f0f2f7;
-    --f1-gray: #ffffff;
-    --f1-light: #e2e5ef;
-    --f1-text: #12122a;
-    --f1-muted: #6b7280;
-    --accent: #e10600;
-    --glow: 0 4px 24px rgba(225, 6, 0, 0.18);
-    --card-shadow: 0 2px 16px rgba(18, 18, 42, 0.08);
+    --f1-dark: #15151e;
+    --f1-black: #0a0a0f;
+    --f1-gray: #1f1f27;
+    --f1-light: #38383f;
+    --f1-text: #ffffff;
+    --f1-muted: #b7b7bd;
+    --accent: #ff1e00;
+    --glow: 0 0 20px rgba(225, 6, 0, 0.4);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -33,592 +32,157 @@
     position: fixed;
     inset: 0;
     background:
-      radial-gradient(circle at 10% 10%, rgba(225, 6, 0, 0.07), transparent 40%),
-      radial-gradient(circle at 90% 90%, rgba(225, 6, 0, 0.04), transparent 40%),
-      linear-gradient(180deg, #f0f2f7 0%, #eceef5 100%);
+      radial-gradient(circle at 15% 20%, rgba(225, 6, 0, 0.15), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(225, 6, 0, 0.08), transparent 40%),
+      linear-gradient(180deg, #0a0a0f 0%, #15151e 100%);
     z-index: -1;
   }
   header {
-    padding: 20px 32px;
+    padding: 24px 32px;
     border-bottom: 1px solid var(--f1-light);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(14px);
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 12px rgba(18,18,42,0.07);
   }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
+  .logo { display: flex; align-items: center; gap: 14px; }
   .logo-mark {
-    width: 52px;
-    height: 52px;
+    width: 52px; height: 52px;
     background: var(--f1-red);
     clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: 26px;
-    color: #fff;
-    padding-right: 8px;
-    box-shadow: var(--glow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 26px;
+    color: #fff; padding-right: 8px; box-shadow: var(--glow);
   }
-  h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    line-height: 1.1;
-    color: var(--f1-text);
-  }
-  h1 span {
-    display: block;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--f1-muted);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-top: 4px;
-  }
-  .season-pill {
-    font-family: 'Orbitron', sans-serif;
-    background: var(--f1-red);
-    color: #fff;
-    padding: 8px 18px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
-  }
-
-  main {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 32px;
-    display: grid;
-    gap: 24px;
-  }
-
+  h1 { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 1px; line-height: 1.1; }
+  h1 span { display: block; font-size: 12px; font-weight: 500; color: var(--f1-muted); letter-spacing: 3px; text-transform: uppercase; margin-top: 4px; }
+  .season-pill { font-family: 'Orbitron', sans-serif; background: var(--f1-red); color: #fff; padding: 8px 18px; font-weight: 700; letter-spacing: 2px; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+  main { max-width: 1400px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; }
   .card {
-    background: var(--f1-gray);
-    border: 1px solid var(--f1-light);
-    border-radius: 12px;
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: var(--card-shadow);
+    background: linear-gradient(145deg, var(--f1-gray), var(--f1-dark));
+    border: 1px solid var(--f1-light); border-radius: 10px; padding: 24px;
+    position: relative; overflow: hidden;
   }
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 4px;
-    height: 100%;
-    background: var(--f1-red);
-    border-radius: 12px 0 0 12px;
-  }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--f1-red); }
   .card h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--f1-text);
+    font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 700;
+    letter-spacing: 2px; margin-bottom: 18px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
   }
-  .card h2::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--f1-red), transparent);
-  }
-
-  /* Next race */
-  .next-race {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-  .next-race-info .race-name {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 8px;
-    color: var(--f1-text);
-  }
-  .next-race-info .circuit {
-    color: var(--f1-muted);
-    font-size: 17px;
-    margin-bottom: 20px;
-  }
-  .round-badge {
-    display: inline-block;
-    background: var(--f1-red);
-    color: #fff;
-    padding: 4px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
-    font-family: 'Orbitron', sans-serif;
-  }
-  .countdown {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 20px;
-  }
-  .countdown-block {
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    padding: 14px 8px;
-    text-align: center;
-    border-top: 3px solid var(--f1-red);
-    border-radius: 6px;
-  }
-  .countdown-block .num {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 30px;
-    font-weight: 900;
-    color: var(--f1-red);
-  }
-  .countdown-block .lbl {
-    font-size: 11px;
-    color: var(--f1-muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-top: 4px;
-  }
-  .schedule-list {
-    list-style: none;
-    display: grid;
-    gap: 8px;
-  }
-  .schedule-list li {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    border-left: 3px solid var(--f1-red);
-    border-radius: 0 6px 6px 0;
-    font-size: 15px;
-  }
-  .schedule-list li .sess {
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 13px;
-    color: var(--f1-text);
-  }
-  .schedule-list li .time {
-    color: var(--f1-muted);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-  }
-
-  /* Calendar slider */
+  .card h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--f1-red), transparent); }
+  .next-race { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .next-race-info .race-name { font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
+  .next-race-info .circuit { color: var(--f1-muted); font-size: 18px; margin-bottom: 20px; }
+  .round-badge { display: inline-block; background: var(--f1-red); color: #fff; padding: 4px 12px; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; font-family: 'Orbitron', sans-serif; }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .countdown-block { background: rgba(0,0,0,0.4); padding: 14px 8px; text-align: center; border-top: 2px solid var(--f1-red); }
+  .countdown-block .num { font-family: 'Orbitron', sans-serif; font-size: 30px; font-weight: 900; color: #fff; }
+  .countdown-block .lbl { font-size: 11px; color: var(--f1-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+  .schedule-list { list-style: none; display: grid; gap: 10px; }
+  .schedule-list li { display: flex; justify-content: space-between; padding: 10px 14px; background: rgba(0,0,0,0.3); border-left: 3px solid var(--f1-red); font-size: 15px; }
+  .schedule-list li .sess { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+  .schedule-list li .time { color: var(--f1-muted); font-family: 'Orbitron', sans-serif; font-size: 13px; }
   .slider-wrap { position: relative; }
-  .slider {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 10px;
-    scroll-behavior: smooth;
-  }
-  .slider::-webkit-scrollbar { height: 5px; }
-  .slider::-webkit-scrollbar-track { background: var(--f1-light); border-radius: 4px; }
-  .slider::-webkit-scrollbar-thumb { background: var(--f1-red); border-radius: 4px; }
-  .race-card {
-    flex: 0 0 240px;
-    scroll-snap-align: start;
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    border-top: 3px solid var(--f1-red);
-    padding: 18px;
-    border-radius: 8px;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .race-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(225,6,0,0.12);
-  }
-  .race-card.past { opacity: 0.4; }
-  .race-card.next {
-    background: linear-gradient(145deg, rgba(225,6,0,0.07), #f7f8fc);
-    border-color: var(--f1-red);
-    box-shadow: 0 4px 20px rgba(225,6,0,0.15);
-  }
-  .race-card .round {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    color: var(--f1-muted);
-    letter-spacing: 2px;
-  }
-  .race-card .rn {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin: 6px 0 4px;
-    line-height: 1.2;
-    min-height: 38px;
-    color: var(--f1-text);
-  }
-  .race-card .cn {
-    color: var(--f1-muted);
-    font-size: 13px;
-    min-height: 30px;
-  }
-  .race-card .dt {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--f1-light);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 13px;
-    color: var(--f1-red);
-    font-weight: 700;
-  }
-  .slider-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--f1-red);
-    color: #fff;
-    border: none;
-    width: 38px;
-    height: 38px;
-    cursor: pointer;
-    font-size: 20px;
-    z-index: 2;
-    clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
-    box-shadow: 0 2px 8px rgba(225,6,0,0.3);
-  }
-  .slider-btn:hover { background: #c00000; }
+  .slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scroll-behavior: smooth; }
+  .slider::-webkit-scrollbar { height: 6px; }
+  .slider::-webkit-scrollbar-track { background: var(--f1-gray); }
+  .slider::-webkit-scrollbar-thumb { background: var(--f1-red); }
+  .race-card { flex: 0 0 260px; scroll-snap-align: start; background: rgba(0,0,0,0.35); border: 1px solid var(--f1-light); border-top: 3px solid var(--f1-red); padding: 18px; transition: transform 0.2s, border-color 0.2s; }
+  .race-card:hover { transform: translateY(-4px); }
+  .race-card.past { opacity: 0.45; }
+  .race-card.next { background: linear-gradient(145deg, rgba(225,6,0,0.25), rgba(0,0,0,0.4)); border-color: var(--f1-red); box-shadow: var(--glow); }
+  .race-card .round { font-family: 'Orbitron', sans-serif; font-size: 11px; color: var(--f1-muted); letter-spacing: 2px; }
+  .race-card .rn { font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700; margin: 6px 0 4px; line-height: 1.2; min-height: 40px; }
+  .race-card .cn { color: var(--f1-muted); font-size: 13px; min-height: 32px; }
+  .race-card .dt { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--f1-light); font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--f1-red); font-weight: 700; }
+  .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--f1-red); color: #fff; border: none; width: 40px; height: 40px; cursor: pointer; font-size: 20px; z-index: 2; clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%); }
+  .slider-btn:hover { background: #ff1e00; }
   .slider-btn.prev { left: -8px; }
   .slider-btn.next { right: -8px; }
-
-  /* Standings */
-  .standings-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-  }
+  .standings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   table { width: 100%; border-collapse: collapse; }
   thead tr { border-bottom: 2px solid var(--f1-red); }
-  th {
-    text-align: left;
-    padding: 10px 8px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--f1-muted);
-    text-transform: uppercase;
-  }
+  th { text-align: left; padding: 10px 8px; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--f1-muted); text-transform: uppercase; }
   th.r, td.r { text-align: right; }
-  tbody tr {
-    border-bottom: 1px solid var(--f1-light);
-    transition: background 0.15s;
-  }
-  tbody tr:hover { background: rgba(225,6,0,0.05); }
-  td { padding: 11px 8px; font-size: 15px; color: var(--f1-text); }
-  .pos {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    color: var(--f1-red);
-    width: 32px;
-  }
-  .pts { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--f1-text); }
-  .team-stripe {
-    display: inline-block;
-    width: 4px;
-    height: 17px;
-    margin-right: 8px;
-    vertical-align: middle;
-    border-radius: 2px;
-  }
-
-  /* Paddock intel */
-  .intel-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 14px;
-  }
-  .intel-item {
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    padding: 16px;
-    border-left: 3px solid var(--f1-red);
-    border-radius: 0 8px 8px 0;
-  }
-  .intel-item .tag {
-    display: inline-block;
-    background: var(--f1-red);
-    color: #fff;
-    padding: 2px 8px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .intel-item h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    line-height: 1.3;
-    color: var(--f1-text);
-  }
+  tbody tr { border-bottom: 1px solid var(--f1-light); transition: background 0.2s; }
+  tbody tr:hover { background: rgba(225,6,0,0.08); }
+  td { padding: 12px 8px; font-size: 15px; }
+  .pos { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--f1-red); width: 32px; }
+  .pts { font-family: 'Orbitron', sans-serif; font-weight: 700; }
+  .team-stripe { display: inline-block; width: 4px; height: 18px; margin-right: 8px; vertical-align: middle; border-radius: 2px; }
+  .intel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .intel-item { background: rgba(0,0,0,0.35); padding: 16px; border-left: 3px solid var(--f1-red); }
+  .intel-item .tag { display: inline-block; background: var(--f1-red); color: #fff; padding: 2px 8px; font-size: 10px; letter-spacing: 1px; font-family: 'Orbitron', sans-serif; font-weight: 700; margin-bottom: 10px; }
+  .intel-item h3 { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
   .intel-item p { color: var(--f1-muted); font-size: 14px; line-height: 1.5; }
-
-  /* Quick stats */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-    gap: 14px;
-  }
-  .stat {
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    padding: 18px;
-    text-align: center;
-    border-bottom: 3px solid var(--f1-red);
-    border-radius: 8px;
-  }
-  .stat .v {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--f1-red);
-  }
-  .stat .l {
-    font-size: 11px;
-    color: var(--f1-muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-top: 6px;
-  }
-
-  /* Last race result */
-  .last-race h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 18px;
-    margin-bottom: 14px;
-    color: var(--f1-text);
-  }
-  .podium {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .podium-slot {
-    padding: 16px;
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    text-align: center;
-    border-top: 3px solid;
-    border-radius: 0 0 8px 8px;
-  }
-  .podium-slot.p1 { border-color: #f5a623; }
-  .podium-slot.p2 { border-color: #9b9b9b; }
-  .podium-slot.p3 { border-color: #b87333; }
-  .podium-slot .medal {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 18px;
-    font-weight: 900;
-    margin-bottom: 4px;
-  }
-  .podium-slot.p1 .medal { color: #f5a623; }
-  .podium-slot.p2 .medal { color: #9b9b9b; }
-  .podium-slot.p3 .medal { color: #b87333; }
-  .podium-slot .drv { font-weight: 700; font-size: 15px; color: var(--f1-text); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .stat { background: rgba(0,0,0,0.35); padding: 18px; text-align: center; border-bottom: 3px solid var(--f1-red); }
+  .stat .v { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; color: #fff; }
+  .stat .l { font-size: 12px; color: var(--f1-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+  .last-race h3 { font-family: 'Orbitron', sans-serif; font-size: 20px; margin-bottom: 14px; }
+  .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .podium-slot { padding: 16px; background: rgba(0,0,0,0.4); text-align: center; border-top: 3px solid; }
+  .podium-slot.p1 { border-color: #ffd700; } .podium-slot.p2 { border-color: #c0c0c0; } .podium-slot.p3 { border-color: #cd7f32; }
+  .podium-slot .medal { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+  .podium-slot.p1 .medal { color: #ffd700; } .podium-slot.p2 .medal { color: #c0c0c0; } .podium-slot.p3 .medal { color: #cd7f32; }
+  .podium-slot .drv { font-weight: 700; font-size: 15px; }
   .podium-slot .tm { color: var(--f1-muted); font-size: 12px; margin-top: 2px; }
 
-  /* Antonelli spotlight */
-  --anto-color: #27F4D2;
-  .antonelli-card {
-    background: linear-gradient(145deg, rgba(39, 244, 210, 0.08), #ffffff);
-    border: 1px solid rgba(39, 244, 210, 0.4);
-  }
-  .antonelli-card::before { background: #27F4D2; }
-  .anto-head {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 20px;
-    align-items: center;
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--f1-light);
-  }
-  .anto-num {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 72px;
-    font-weight: 900;
-    color: #27F4D2;
-    line-height: 1;
-    text-shadow: 0 0 24px rgba(39, 244, 210, 0.3);
-  }
-  .anto-name {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 26px;
-    font-weight: 900;
-    line-height: 1.15;
-    color: var(--f1-text);
-  }
-  .anto-sub {
-    color: var(--f1-muted);
-    margin-top: 6px;
-    font-size: 15px;
-  }
-  .anto-flag { font-size: 48px; }
-  .anto-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .anto-facts { display: grid; gap: 0; }
-  .fact {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--f1-light);
-    font-size: 15px;
-  }
-  .fact .k {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    color: #1a9a8f;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    align-self: center;
-  }
-  .fact .v { color: var(--f1-text); font-weight: 600; }
-  .anto-numbers {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .pstat {
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    padding: 14px 10px;
-    text-align: center;
-    border-top: 2px solid #27F4D2;
-    border-radius: 0 0 6px 6px;
-  }
-  .pstat .n {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 26px;
-    font-weight: 900;
-    color: #1a9a8f;
-  }
-  .pstat .t {
-    font-size: 10px;
-    color: var(--f1-muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-top: 4px;
-  }
-  .anto-bio { color: var(--f1-muted); font-size: 14px; line-height: 1.65; }
-  .anto-bio p { margin-bottom: 10px; }
+  /* Piastri spotlight */
+  .driver-card { background: linear-gradient(145deg, rgba(255,128,0,0.18), rgba(10,10,15,0.9)); border: 1px solid #ff8000; }
+  .driver-card::before { background: #ff8000; }
+  .driver-head { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--f1-light); }
+  .driver-num { font-family: 'Orbitron', sans-serif; font-size: 72px; font-weight: 900; color: #ff8000; line-height: 1; text-shadow: 0 0 20px rgba(255,128,0,0.4); }
+  .driver-name { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; line-height: 1.1; }
+  .driver-sub { color: var(--f1-muted); margin-top: 6px; font-size: 15px; }
+  .driver-flag { font-size: 48px; }
+  .driver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .driver-facts { display: grid; gap: 10px; }
+  .fact { display: grid; grid-template-columns: 140px 1fr; padding: 10px 0; border-bottom: 1px dashed var(--f1-light); font-size: 15px; }
+  .fact .k { font-family: 'Orbitron', sans-serif; font-size: 11px; color: #ff8000; letter-spacing: 2px; text-transform: uppercase; align-self: center; }
+  .fact .v { color: #fff; font-weight: 600; }
+  .driver-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .pstat { background: rgba(0,0,0,0.4); padding: 14px 10px; text-align: center; border-top: 2px solid #ff8000; }
+  .pstat .n { font-family: 'Orbitron', sans-serif; font-size: 26px; font-weight: 900; color: #ff8000; }
+  .pstat .t { font-size: 10px; color: var(--f1-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+  .driver-bio { color: var(--f1-muted); font-size: 14px; line-height: 1.6; }
+  .driver-bio p { margin-bottom: 10px; }
   .milestones { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
-  .milestones li {
-    display: grid;
-    grid-template-columns: 60px 1fr;
-    padding: 8px 12px;
-    background: #f7f8fc;
-    border: 1px solid var(--f1-light);
-    border-left: 3px solid #27F4D2;
-    font-size: 14px;
-    color: var(--f1-text);
-    border-radius: 0 6px 6px 0;
-  }
-  .milestones li .yr {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    color: #1a9a8f;
-  }
-  .rookie-banner {
-    background: linear-gradient(90deg, rgba(39,244,210,0.15), rgba(39,244,210,0.05));
-    border: 1px solid rgba(39,244,210,0.4);
-    border-left: 4px solid #27F4D2;
-    padding: 12px 16px;
-    border-radius: 0 8px 8px 0;
-    margin-bottom: 16px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-    color: #1a9a8f;
-    letter-spacing: 1px;
-    font-weight: 700;
-  }
+  .milestones li { display: grid; grid-template-columns: 60px 1fr; padding: 8px 12px; background: rgba(0,0,0,0.3); border-left: 3px solid #ff8000; font-size: 14px; }
+  .milestones li .yr { font-family: 'Orbitron', sans-serif; font-weight: 700; color: #ff8000; }
 
-  .loading {
-    color: var(--f1-muted);
-    padding: 20px 0;
-    text-align: center;
-    font-style: italic;
-  }
-  .error {
-    color: #c0392b;
-    padding: 12px;
-    background: rgba(192, 57, 43, 0.08);
-    border-left: 3px solid #c0392b;
-    border-radius: 4px;
-  }
-
-  footer {
-    text-align: center;
-    padding: 28px;
-    color: var(--f1-muted);
-    font-size: 13px;
-    border-top: 1px solid var(--f1-light);
-    margin-top: 8px;
-  }
+  .loading { color: var(--f1-muted); padding: 20px 0; text-align: center; font-style: italic; }
+  .error { color: #ff6666; padding: 12px; background: rgba(255,0,0,0.1); border-left: 3px solid #ff6666; border-radius: 4px; }
+  footer { text-align: center; padding: 28px; color: var(--f1-muted); font-size: 13px; border-top: 1px solid var(--f1-light); margin-top: 32px; }
   footer a { color: var(--f1-red); text-decoration: none; }
-
   @media (max-width: 800px) {
-    .next-race, .standings-grid, .anto-grid { grid-template-columns: 1fr; }
-    .anto-head { grid-template-columns: auto 1fr; }
-    .anto-flag { display: none; }
-    .anto-num { font-size: 52px; }
+    .next-race, .standings-grid, .driver-grid { grid-template-columns: 1fr; }
+    .driver-head { grid-template-columns: auto 1fr; }
+    .driver-flag { display: none; }
+    .driver-num { font-size: 54px; }
     .fact { grid-template-columns: 110px 1fr; }
-    header { padding: 14px 16px; }
-    main { padding: 16px; }
+    header { padding: 16px; } main { padding: 16px; }
     h1 { font-size: 18px; }
-    .next-race-info .race-name { font-size: 22px; }
+    .next-race-info .race-name { font-size: 24px; }
     .countdown-block .num { font-size: 22px; }
   }
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">
-    <div class="logo-mark">N</div>
-    <h1>Namita's Dashboard<span>Formula 1 Live Hub</span></h1>
+    <div class="logo-mark">H</div>
+    <h1>Harshita's Dashboard<span>Formula 1 Live Hub</span></h1>
   </div>
   <div class="season-pill" id="season-pill">SEASON</div>
 </header>
-
 <main>
-
-  <!-- Quick Stats -->
   <section class="card">
     <h2>Season Pulse</h2>
     <div class="stats">
@@ -628,16 +192,10 @@
       <div class="stat"><div class="v" id="stat-gap">--</div><div class="l">Title Gap</div></div>
     </div>
   </section>
-
-  <!-- Next Race -->
   <section class="card">
     <h2>Next Race</h2>
-    <div class="next-race" id="next-race">
-      <div class="loading">Loading next race…</div>
-    </div>
+    <div class="next-race" id="next-race"><div class="loading">Loading next race…</div></div>
   </section>
-
-  <!-- Race Calendar Slider -->
   <section class="card">
     <h2>Race Calendar</h2>
     <div class="slider-wrap">
@@ -646,20 +204,18 @@
       <button class="slider-btn next" onclick="scrollSlider(1)">›</button>
     </div>
   </section>
-
-  <!-- Championships -->
   <section class="card">
     <h2>Championships</h2>
     <div class="standings-grid">
       <div>
-        <h3 style="font-family:'Orbitron';font-size:13px;margin-bottom:10px;color:var(--f1-red);letter-spacing:2px;">DRIVERS</h3>
+        <h3 style="font-family:'Orbitron';font-size:15px;margin-bottom:10px;color:var(--f1-red);letter-spacing:2px;">DRIVERS</h3>
         <table id="drivers-table">
           <thead><tr><th>Pos</th><th>Driver</th><th>Team</th><th class="r">Pts</th></tr></thead>
           <tbody><tr><td colspan="4" class="loading">Loading…</td></tr></tbody>
         </table>
       </div>
       <div>
-        <h3 style="font-family:'Orbitron';font-size:13px;margin-bottom:10px;color:var(--f1-red);letter-spacing:2px;">CONSTRUCTORS</h3>
+        <h3 style="font-family:'Orbitron';font-size:15px;margin-bottom:10px;color:var(--f1-red);letter-spacing:2px;">CONSTRUCTORS</h3>
         <table id="constructors-table">
           <thead><tr><th>Pos</th><th>Team</th><th class="r">Pts</th></tr></thead>
           <tbody><tr><td colspan="3" class="loading">Loading…</td></tr></tbody>
@@ -667,295 +223,124 @@
       </div>
     </div>
   </section>
-
-  <!-- Last Race Result -->
   <section class="card last-race">
     <h2>Latest Podium</h2>
     <div id="last-race"><div class="loading">Loading latest result…</div></div>
   </section>
-
-  <!-- Paddock Intel -->
   <section class="card">
     <h2>Paddock Intel</h2>
     <div class="intel-grid" id="intel"></div>
   </section>
-
-  <!-- Antonelli Spotlight -->
-  <section class="card antonelli-card">
-    <h2>Driver Spotlight · Kimi Antonelli</h2>
-    <div class="rookie-banner">ROOKIE OF THE YEAR CANDIDATE · 2025 F1 SEASON · YOUNGEST MERCEDES RACE DRIVER EVER</div>
-    <div class="anto-head">
-      <div class="anto-num">12</div>
+  <section class="card driver-card">
+    <h2>Driver Spotlight · Oscar Piastri</h2>
+    <div class="driver-head">
+      <div class="driver-num">81</div>
       <div>
-        <div class="anto-name">Andrea Kimi Antonelli</div>
-        <div class="anto-sub">Mercedes-AMG Petronas F1 Team · The Silver Arrow's New Star</div>
+        <div class="driver-name">Oscar Jack Piastri</div>
+        <div class="driver-sub">McLaren F1 Team · Papaya Nation's Finest</div>
       </div>
-      <div class="anto-flag" title="Italy">🇮🇹</div>
+      <div class="driver-flag">🇦🇺</div>
     </div>
-
-    <div class="anto-numbers">
+    <div class="driver-numbers">
       <div class="pstat"><div class="n" id="pst-pos">--</div><div class="t">WDC Pos</div></div>
       <div class="pstat"><div class="n" id="pst-pts">--</div><div class="t">Points</div></div>
       <div class="pstat"><div class="n" id="pst-wins">--</div><div class="t">Season Wins</div></div>
     </div>
-
-    <div class="anto-grid">
+    <div class="driver-grid">
       <div>
-        <h3 style="font-family:'Orbitron';font-size:13px;color:#1a9a8f;letter-spacing:2px;margin-bottom:12px;">VITAL STATS</h3>
-        <div class="anto-facts">
-          <div class="fact"><span class="k">Born</span><span class="v">25 Nov 2006 · Bologna, Italy</span></div>
-          <div class="fact"><span class="k">Age at Debut</span><span class="v">18 years, 107 days</span></div>
-          <div class="fact"><span class="k">Car No.</span><span class="v">12</span></div>
-          <div class="fact"><span class="k">Team</span><span class="v">Mercedes-AMG Petronas</span></div>
-          <div class="fact"><span class="k">Teammate</span><span class="v">George Russell</span></div>
-          <div class="fact"><span class="k">Nationality</span><span class="v">Italian</span></div>
-          <div class="fact"><span class="k">F1 Debut</span><span class="v">2025 Australian GP</span></div>
-          <div class="fact"><span class="k">Junior Program</span><span class="v">Mercedes Junior Academy</span></div>
-          <div class="fact"><span class="k">Replaced</span><span class="v">Lewis Hamilton (7× WDC)</span></div>
-          <div class="fact"><span class="k">Nickname</span><span class="v">"Kimi" / "The Bologna Bullet"</span></div>
+        <h3 style="font-family:'Orbitron';font-size:14px;color:#ff8000;letter-spacing:2px;margin-bottom:12px;">VITAL STATS</h3>
+        <div class="driver-facts">
+          <div class="fact"><span class="k">Born</span><span class="v">6 Apr 2001 · Melbourne, AUS</span></div>
+          <div class="fact"><span class="k">Car No.</span><span class="v">81</span></div>
+          <div class="fact"><span class="k">Team</span><span class="v">McLaren (since 2023)</span></div>
+          <div class="fact"><span class="k">Teammate</span><span class="v">Lando Norris</span></div>
+          <div class="fact"><span class="k">Manager</span><span class="v">Mark Webber</span></div>
+          <div class="fact"><span class="k">Debut</span><span class="v">2023 Bahrain GP</span></div>
+          <div class="fact"><span class="k">First Win</span><span class="v">2024 Hungarian GP</span></div>
+          <div class="fact"><span class="k">First Pole</span><span class="v">2024 Qatar GP (Sprint)</span></div>
+          <div class="fact"><span class="k">Nickname</span><span class="v">"The Chilli" / "Oscar the Grouch"</span></div>
         </div>
       </div>
-
       <div>
-        <h3 style="font-family:'Orbitron';font-size:13px;color:#1a9a8f;letter-spacing:2px;margin-bottom:12px;">CAREER LADDER</h3>
+        <h3 style="font-family:'Orbitron';font-size:14px;color:#ff8000;letter-spacing:2px;margin-bottom:12px;">CAREER PATH</h3>
         <ul class="milestones">
-          <li><span class="yr">2022</span><span>Italian F4 Champion &amp; ADAC German F4 Champion — age 15, double title rookie year</span></li>
-          <li><span class="yr">2023</span><span>Formula Regional Middle East Champion · FIA Formula 3 debut mid-season</span></li>
-          <li><span class="yr">2024</span><span>FIA Formula 2 with ART · Multiple race wins · Signed for Mercedes F1 mid-season</span></li>
-          <li><span class="yr">2024</span><span>F1 Free Practice outings with Mercedes — made an instant impression on team engineers</span></li>
-          <li><span class="yr">2025</span><span>F1 debut replacing Lewis Hamilton · Youngest ever Mercedes race driver</span></li>
-          <li><span class="yr">2025</span><span>Title fights, podiums &amp; proving every doubter wrong in his maiden F1 season</span></li>
+          <li><span class="yr">2019</span><span>Formula Renault Eurocup Champion — rookie season</span></li>
+          <li><span class="yr">2020</span><span>FIA Formula 3 Champion — rookie season</span></li>
+          <li><span class="yr">2021</span><span>FIA Formula 2 Champion — rookie season (back-to-back-to-back titles)</span></li>
+          <li><span class="yr">2022</span><span>Alpine reserve driver · "Piastri-gate" contract saga with McLaren</span></li>
+          <li><span class="yr">2023</span><span>F1 debut with McLaren · First podium at Japanese GP · Sprint win in Qatar</span></li>
+          <li><span class="yr">2024</span><span>Maiden F1 win in Hungary · Key role in McLaren's Constructors' title</span></li>
+          <li><span class="yr">2025</span><span>Title-contender season · Multiple wins vs Norris &amp; Verstappen</span></li>
+          <li><span class="yr">2026</span><span>Continues with McLaren under new-era regulations</span></li>
         </ul>
-
-        <h3 style="font-family:'Orbitron';font-size:13px;color:#1a9a8f;letter-spacing:2px;margin:18px 0 10px;">WHY HE'S EXTRAORDINARY</h3>
-        <div class="anto-bio">
-          <p>Antonelli swept Italian and German F4 in the same year aged just 15 — the benchmark that convinced Mercedes to fast-track him through their junior programme at warp speed.</p>
-          <p>He stepped directly from F2 (mid-season) into a Mercedes F1 seat, skipping the usual proving ground. The pressure of replacing a seven-time world champion bothered him zero.</p>
-          <p>His car control, data feedback quality, and racecraft maturity are described by Mercedes engineers as "years ahead" of his age. He's the name every paddock insider is watching in 2025.</p>
+        <h3 style="font-family:'Orbitron';font-size:14px;color:#ff8000;letter-spacing:2px;margin:18px 0 10px;">WHY HE'S SPECIAL</h3>
+        <div class="driver-bio">
+          <p>The only driver to win the Formula Renault, F3 and F2 titles in three consecutive rookie seasons — a junior-career clean sweep never achieved before.</p>
+          <p>Known for ice-cold composure under pressure, surgical tyre management, and deadpan humour that made him a fan favourite across the papaya fandom.</p>
+          <p>Part of the McLaren revival story alongside Lando Norris and Andrea Stella, turning the Woking squad back into a championship-winning force.</p>
         </div>
       </div>
     </div>
   </section>
-
 </main>
-
-<footer>
-  Data via <a href="https://api.jolpi.ca/ergast/f1/" target="_blank" rel="noopener">Jolpica F1 API</a> · Built for Namita · Not affiliated with Formula 1
-</footer>
-
+<footer>Data via <a href="https://api.jolpi.ca/ergast/f1/" target="_blank" rel="noopener">Jolpica F1 API</a> · Built for Harshita · Not affiliated with Formula 1</footer>
 <script>
 const API = 'https://api.jolpi.ca/ergast/f1';
-
-const TEAM_COLORS = {
-  'red_bull': '#3671C6', 'mercedes': '#27F4D2', 'ferrari': '#E8002D',
-  'mclaren': '#FF8000', 'aston_martin': '#229971', 'alpine': '#FF87BC',
-  'williams': '#64C4FF', 'rb': '#6692FF', 'sauber': '#52E252',
-  'haas': '#B6BABD', 'alphatauri': '#5E8FAA', 'alfa': '#52E252'
-};
-
-function teamColor(id) { return TEAM_COLORS[id] || '#aaa'; }
-
-async function fetchJSON(url) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
-}
-
-function fmtDate(d, t) {
-  const iso = t ? `${d}T${t}` : d;
-  return new Date(iso).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-}
-function fmtDateShort(d) {
-  return new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-}
-function countdown(target) {
-  const diff = target - new Date();
-  if (diff <= 0) return { d: 0, h: 0, m: 0, s: 0 };
-  return { d: Math.floor(diff / 86400000), h: Math.floor(diff / 3600000) % 24, m: Math.floor(diff / 60000) % 60, s: Math.floor(diff / 1000) % 60 };
-}
-
-let raceTargetDate = null;
-function tick() {
-  if (!raceTargetDate) return;
-  const c = countdown(raceTargetDate);
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, '0'); };
-  set('cd-d', c.d); set('cd-h', c.h); set('cd-m', c.m); set('cd-s', c.s);
-}
-setInterval(tick, 1000);
-
+const TEAM_COLORS = { 'red_bull':'#3671C6','mercedes':'#27F4D2','ferrari':'#E8002D','mclaren':'#FF8000','aston_martin':'#229971','alpine':'#FF87BC','williams':'#64C4FF','rb':'#6692FF','sauber':'#52E252','haas':'#B6BABD' };
+function teamColor(id) { return TEAM_COLORS[id] || '#999'; }
+async function fetchJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+function fmtDate(d,t) { return new Date(t?`${d}T${t}`:d).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+function fmtDateShort(d) { return new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}); }
+function countdown(target) { const diff=target-new Date(); if(diff<=0) return{d:0,h:0,m:0,s:0}; return{d:Math.floor(diff/86400000),h:Math.floor(diff/3600000)%24,m:Math.floor(diff/60000)%60,s:Math.floor(diff/1000)%60}; }
+let raceTargetDate=null;
+function tick() { if(!raceTargetDate) return; const c=countdown(raceTargetDate); const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,'0');}; set('cd-d',c.d);set('cd-h',c.h);set('cd-m',c.m);set('cd-s',c.s); }
+setInterval(tick,1000);
 async function loadSchedule() {
-  const data = await fetchJSON(`${API}/current.json`);
-  const season = data.MRData.RaceTable.season;
-  const races = data.MRData.RaceTable.Races;
-  document.getElementById('season-pill').textContent = `${season} SEASON`;
-
-  const now = new Date();
-  const upcoming = races.filter(r => new Date(`${r.date}T${r.time || '00:00:00Z'}`) > now);
-  const next = upcoming[0] || races[races.length - 1];
-
-  if (next) {
-    raceTargetDate = new Date(`${next.date}T${next.time || '14:00:00Z'}`);
-    const sessions = [];
-    if (next.FirstPractice) sessions.push(['Practice 1', next.FirstPractice]);
-    if (next.SecondPractice) sessions.push(['Practice 2', next.SecondPractice]);
-    if (next.ThirdPractice) sessions.push(['Practice 3', next.ThirdPractice]);
-    if (next.SprintQualifying) sessions.push(['Sprint Quali', next.SprintQualifying]);
-    if (next.Sprint) sessions.push(['Sprint', next.Sprint]);
-    if (next.Qualifying) sessions.push(['Qualifying', next.Qualifying]);
-    sessions.push(['Race', { date: next.date, time: next.time }]);
-
-    document.getElementById('next-race').innerHTML = `
-      <div class="next-race-info">
-        <span class="round-badge">ROUND ${next.round}</span>
-        <div class="race-name">${next.raceName}</div>
-        <div class="circuit">${next.Circuit.circuitName}<br>${next.Circuit.Location.locality}, ${next.Circuit.Location.country}</div>
-        <div class="countdown">
-          <div class="countdown-block"><div class="num" id="cd-d">00</div><div class="lbl">Days</div></div>
-          <div class="countdown-block"><div class="num" id="cd-h">00</div><div class="lbl">Hours</div></div>
-          <div class="countdown-block"><div class="num" id="cd-m">00</div><div class="lbl">Min</div></div>
-          <div class="countdown-block"><div class="num" id="cd-s">00</div><div class="lbl">Sec</div></div>
-        </div>
-      </div>
-      <div>
-        <ul class="schedule-list">
-          ${sessions.map(([n, s]) => `<li><span class="sess">${n}</span><span class="time">${fmtDate(s.date, s.time)}</span></li>`).join('')}
-        </ul>
-      </div>
-    `;
+  const data=await fetchJSON(`${API}/current.json`); const season=data.MRData.RaceTable.season; const races=data.MRData.RaceTable.Races;
+  document.getElementById('season-pill').textContent=`${season} SEASON`;
+  const now=new Date(); const upcoming=races.filter(r=>new Date(`${r.date}T${r.time||'00:00:00Z'}`)>now); const next=upcoming[0]||races[races.length-1];
+  if(next) {
+    raceTargetDate=new Date(`${next.date}T${next.time||'14:00:00Z'}`);
+    const sessions=[]; if(next.FirstPractice)sessions.push(['Practice 1',next.FirstPractice]); if(next.SecondPractice)sessions.push(['Practice 2',next.SecondPractice]); if(next.ThirdPractice)sessions.push(['Practice 3',next.ThirdPractice]); if(next.SprintQualifying)sessions.push(['Sprint Quali',next.SprintQualifying]); if(next.Sprint)sessions.push(['Sprint',next.Sprint]); if(next.Qualifying)sessions.push(['Qualifying',next.Qualifying]); sessions.push(['Race',{date:next.date,time:next.time}]);
+    document.getElementById('next-race').innerHTML=`<div class="next-race-info"><span class="round-badge">ROUND ${next.round}</span><div class="race-name">${next.raceName}</div><div class="circuit">${next.Circuit.circuitName}<br>${next.Circuit.Location.locality}, ${next.Circuit.Location.country}</div><div class="countdown"><div class="countdown-block"><div class="num" id="cd-d">00</div><div class="lbl">Days</div></div><div class="countdown-block"><div class="num" id="cd-h">00</div><div class="lbl">Hours</div></div><div class="countdown-block"><div class="num" id="cd-m">00</div><div class="lbl">Min</div></div><div class="countdown-block"><div class="num" id="cd-s">00</div><div class="lbl">Sec</div></div></div></div><div><ul class="schedule-list">${sessions.map(([n,s])=>`<li><span class="sess">${n}</span><span class="time">${fmtDate(s.date,s.time)}</span></li>`).join('')}</ul></div>`;
     tick();
   }
-
-  const slider = document.getElementById('slider');
-  const nextRound = next ? next.round : null;
-  slider.innerHTML = races.map(r => {
-    const past = new Date(`${r.date}T${r.time || '23:59:59Z'}`) < now;
-    const isNext = r.round === nextRound;
-    return `<div class="race-card ${past ? 'past' : ''} ${isNext ? 'next' : ''}">
-      <div class="round">ROUND ${r.round}</div>
-      <div class="rn">${r.raceName}</div>
-      <div class="cn">${r.Circuit.Location.locality}, ${r.Circuit.Location.country}</div>
-      <div class="dt">${fmtDateShort(r.date)}</div>
-    </div>`;
-  }).join('');
-
-  setTimeout(() => {
-    const el = slider.querySelector('.race-card.next');
-    if (el) slider.scrollLeft = el.offsetLeft - 40;
-  }, 100);
-
-  document.getElementById('stat-round').textContent = next ? next.round : races.length;
-  document.getElementById('stat-total').textContent = races.length;
+  const slider=document.getElementById('slider'); const nextRound=next?next.round:null;
+  slider.innerHTML=races.map(r=>{const past=new Date(`${r.date}T${r.time||'23:59:59Z'}`)< now;const isNext=r.round===nextRound;return`<div class="race-card ${past?'past':''} ${isNext?'next':''}"><div class="round">ROUND ${r.round}</div><div class="rn">${r.raceName}</div><div class="cn">${r.Circuit.Location.locality}, ${r.Circuit.Location.country}</div><div class="dt">${fmtDateShort(r.date)}</div></div>`;}).join('');
+  setTimeout(()=>{const el=slider.querySelector('.race-card.next');if(el)slider.scrollLeft=el.offsetLeft-40;},100);
+  document.getElementById('stat-round').textContent=next?next.round:races.length; document.getElementById('stat-total').textContent=races.length;
 }
-
-async function loadAntonelli() {
-  try {
-    const data = await fetchJSON(`${API}/current/drivers/antonelli/driverStandings.json`);
-    const list = data.MRData.StandingsTable.StandingsLists[0];
-    if (list && list.DriverStandings[0]) {
-      const s = list.DriverStandings[0];
-      document.getElementById('pst-pos').textContent = 'P' + s.position;
-      document.getElementById('pst-pts').textContent = s.points;
-      document.getElementById('pst-wins').textContent = s.wins;
-    }
-  } catch {
-    document.getElementById('pst-pos').textContent = 'R1';
-    document.getElementById('pst-pts').textContent = '—';
-    document.getElementById('pst-wins').textContent = '—';
-  }
+async function loadDriverSpotlight() {
+  try { const data=await fetchJSON(`${API}/current/drivers/piastri/driverStandings.json`); const list=data.MRData.StandingsTable.StandingsLists[0]; if(list&&list.DriverStandings[0]){const s=list.DriverStandings[0];document.getElementById('pst-pos').textContent='P'+s.position;document.getElementById('pst-pts').textContent=s.points;document.getElementById('pst-wins').textContent=s.wins;} } catch{document.getElementById('pst-pos').textContent='—';document.getElementById('pst-pts').textContent='—';document.getElementById('pst-wins').textContent='—';}
 }
-
 async function loadDrivers() {
-  const data = await fetchJSON(`${API}/current/driverStandings.json`);
-  const list = data.MRData.StandingsTable.StandingsLists[0];
-  if (!list) return;
-  const rows = list.DriverStandings.slice(0, 10).map(s => {
-    const d = s.Driver;
-    const team = s.Constructors[0];
-    return `<tr>
-      <td class="pos">${s.position}</td>
-      <td><span class="team-stripe" style="background:${teamColor(team.constructorId)}"></span><strong>${d.givenName} ${d.familyName}</strong></td>
-      <td style="color:var(--f1-muted)">${team.name}</td>
-      <td class="r pts">${s.points}</td>
-    </tr>`;
-  }).join('');
-  document.querySelector('#drivers-table tbody').innerHTML = rows;
-  const top = list.DriverStandings;
-  if (top.length >= 2) {
-    document.getElementById('stat-leader-pts').textContent = top[0].points;
-    document.getElementById('stat-gap').textContent = (+top[0].points - +top[1].points);
-  }
+  const data=await fetchJSON(`${API}/current/driverStandings.json`); const list=data.MRData.StandingsTable.StandingsLists[0]; if(!list)return;
+  document.querySelector('#drivers-table tbody').innerHTML=list.DriverStandings.slice(0,10).map(s=>`<tr><td class="pos">${s.position}</td><td><span class="team-stripe" style="background:${teamColor(s.Constructors[0].constructorId)}"></span><strong>${s.Driver.givenName} ${s.Driver.familyName}</strong></td><td style="color:var(--f1-muted)">${s.Constructors[0].name}</td><td class="r pts">${s.points}</td></tr>`).join('');
+  const top=list.DriverStandings; if(top.length>=2){document.getElementById('stat-leader-pts').textContent=top[0].points;document.getElementById('stat-gap').textContent=(+top[0].points-+top[1].points);}
 }
-
 async function loadConstructors() {
-  const data = await fetchJSON(`${API}/current/constructorStandings.json`);
-  const list = data.MRData.StandingsTable.StandingsLists[0];
-  if (!list) return;
-  document.querySelector('#constructors-table tbody').innerHTML = list.ConstructorStandings.map(s =>
-    `<tr>
-      <td class="pos">${s.position}</td>
-      <td><span class="team-stripe" style="background:${teamColor(s.Constructor.constructorId)}"></span><strong>${s.Constructor.name}</strong></td>
-      <td class="r pts">${s.points}</td>
-    </tr>`
-  ).join('');
+  const data=await fetchJSON(`${API}/current/constructorStandings.json`); const list=data.MRData.StandingsTable.StandingsLists[0]; if(!list)return;
+  document.querySelector('#constructors-table tbody').innerHTML=list.ConstructorStandings.map(s=>`<tr><td class="pos">${s.position}</td><td><span class="team-stripe" style="background:${teamColor(s.Constructor.constructorId)}"></span><strong>${s.Constructor.name}</strong></td><td class="r pts">${s.points}</td></tr>`).join('');
 }
-
 async function loadLastRace() {
-  const data = await fetchJSON(`${API}/current/last/results.json`);
-  const race = data.MRData.RaceTable.Races[0];
-  if (!race) {
-    document.getElementById('last-race').innerHTML = '<p style="color:var(--f1-muted)">No completed races yet this season.</p>';
-    return;
-  }
-  const podium = race.Results.slice(0, 3);
-  const medals = ['1ST', '2ND', '3RD'];
-  const klass = ['p1', 'p2', 'p3'];
-  const fl = race.Results.find(r => r.FastestLap && r.FastestLap.rank === '1');
-  document.getElementById('last-race').innerHTML = `
-    <h3>${race.raceName} — ${race.Circuit.Location.country}</h3>
-    <div class="podium">
-      ${podium.map((r, i) => `<div class="podium-slot ${klass[i]}">
-        <div class="medal">${medals[i]}</div>
-        <div class="drv">${r.Driver.givenName} ${r.Driver.familyName}</div>
-        <div class="tm">${r.Constructor.name}</div>
-      </div>`).join('')}
-    </div>
-    <p style="color:var(--f1-muted);font-size:14px;">
-      Fastest lap: <strong style="color:var(--f1-text)">${fl ? fl.Driver.familyName : '—'}</strong>
-      · Race held ${fmtDateShort(race.date)}
-    </p>
-  `;
+  const data=await fetchJSON(`${API}/current/last/results.json`); const race=data.MRData.RaceTable.Races[0];
+  if(!race){document.getElementById('last-race').innerHTML='<p style="color:var(--f1-muted)">No completed races yet.</p>';return;}
+  const podium=race.Results.slice(0,3); const medals=['1ST','2ND','3RD']; const klass=['p1','p2','p3']; const fl=race.Results.find(r=>r.FastestLap&&r.FastestLap.rank==='1');
+  document.getElementById('last-race').innerHTML=`<h3>${race.raceName} — ${race.Circuit.Location.country}</h3><div class="podium">${podium.map((r,i)=>`<div class="podium-slot ${klass[i]}"><div class="medal">${medals[i]}</div><div class="drv">${r.Driver.givenName} ${r.Driver.familyName}</div><div class="tm">${r.Constructor.name}</div></div>`).join('')}</div><p style="color:var(--f1-muted);font-size:14px;">Fastest lap: <strong style="color:#fff">${fl?fl.Driver.familyName:'—'}</strong> · Race held ${fmtDateShort(race.date)}</p>`;
 }
-
 function loadIntel() {
-  const items = [
-    { tag: 'REGULATIONS', title: '2026 Power Unit Era Incoming', body: 'New regs bring a 50/50 hybrid split, increased electrical power, and 100% sustainable fuel. Audi, Red Bull Powertrains and Cadillac all join the grid.' },
-    { tag: 'TEAM', title: 'Cadillac Enters F1 in 2026', body: 'GM-backed Cadillac becomes the 11th team on the grid, with its own works power unit planned by 2028. A milestone for American F1 presence.' },
-    { tag: 'TECH', title: 'Active Aero & Lighter Cars', body: '2026 machines drop ~30 kg and introduce movable front & rear wings. Expect tighter racing and radically redesigned aerodynamic concepts.' },
-    { tag: 'DRIVERS', title: 'Silly Season Aftermath', body: 'Hamilton at Ferrari, Sainz at Williams, Antonelli at Mercedes — the biggest driver reshuffle in a decade continues to reshape team dynamics on track.' },
-    { tag: 'RACING', title: 'Sprint Weekends Return', body: 'Six sprint events pepper the 2025 calendar again, delivering Saturday championship points and extra intensity at some of the sport\'s flagship circuits.' },
-    { tag: 'LINKS', title: 'Official Sources', body: 'formula1.com · fia.com · motorsport.com · autosport.com · the-race.com · Follow team socials for real-time paddock updates.' }
-  ];
-  document.getElementById('intel').innerHTML = items.map(i => `
-    <div class="intel-item">
-      <span class="tag">${i.tag}</span>
-      <h3>${i.title}</h3>
-      <p>${i.body}</p>
-    </div>`).join('');
+  const items=[{tag:'REGULATIONS',title:'2026 Power Unit Era Incoming',body:'New regs bring 50/50 hybrid split, increased electrical power, and 100% sustainable fuel. Audi, Red Bull Powertrains and Cadillac join the grid.'},{tag:'TEAM',title:'Cadillac Enters F1 in 2026',body:'GM-backed Cadillac becomes the 11th team on the grid, with its own works power unit planned by 2028. A milestone for American F1.'},{tag:'TECH',title:'Active Aero & Lighter Cars',body:'2026 machines drop ~30kg and introduce movable front & rear wings. Expect tighter racing and redesigned cooling concepts across the paddock.'},{tag:'DRIVERS',title:'Silly Season Aftermath',body:'Hamilton at Ferrari, Sainz at Williams, Antonelli at Mercedes — the biggest driver reshuffle in a decade reshapes team dynamics.'},{tag:'RACING',title:'Sprint Weekends Return',body:'Six sprint events pepper the calendar again, delivering Saturday championship points and extra intensity at flagship circuits.'},{tag:'LINKS',title:'Official Sources',body:'formula1.com · fia.com · motorsport.com · autosport.com · the-race.com · Follow team socials for real-time paddock updates.'}];
+  document.getElementById('intel').innerHTML=items.map(i=>`<div class="intel-item"><span class="tag">${i.tag}</span><h3>${i.title}</h3><p>${i.body}</p></div>`).join('');
 }
-
-function scrollSlider(dir) {
-  document.getElementById('slider').scrollBy({ left: dir * 280, behavior: 'smooth' });
-}
-
+function scrollSlider(dir) { document.getElementById('slider').scrollBy({left:dir*300,behavior:'smooth'}); }
 async function init() {
   loadIntel();
-  try { await loadSchedule(); } catch (e) { document.getElementById('next-race').innerHTML = `<div class="error">Could not load schedule: ${e.message}</div>`; }
-  try { await loadDrivers(); } catch (e) { document.querySelector('#drivers-table tbody').innerHTML = `<tr><td colspan="4" class="error">Failed: ${e.message}</td></tr>`; }
-  try { await loadConstructors(); } catch (e) { document.querySelector('#constructors-table tbody').innerHTML = `<tr><td colspan="3" class="error">Failed: ${e.message}</td></tr>`; }
-  try { await loadLastRace(); } catch (e) { document.getElementById('last-race').innerHTML = `<div class="error">Failed: ${e.message}</div>`; }
-  loadAntonelli();
+  try{await loadSchedule();}catch(e){document.getElementById('next-race').innerHTML=`<div class="error">${e.message}</div>`;}
+  try{await loadDrivers();}catch(e){document.querySelector('#drivers-table tbody').innerHTML=`<tr><td colspan="4" class="error">${e.message}</td></tr>`;}
+  try{await loadConstructors();}catch(e){document.querySelector('#constructors-table tbody').innerHTML=`<tr><td colspan="3" class="error">${e.message}</td></tr>`;}
+  try{await loadLastRace();}catch(e){document.getElementById('last-race').innerHTML=`<div class="error">${e.message}</div>`;}
+  loadDriverSpotlight();
 }
-
 init();
 </script>
 </body>
